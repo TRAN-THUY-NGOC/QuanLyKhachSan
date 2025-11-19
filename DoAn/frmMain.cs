@@ -279,11 +279,7 @@ namespace DoAn
         /// <summary>
         /// Trợ giúp
         /// </summary>
-        private void TroGiupToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            frmTroGiup frm = new frmTroGiup();
-            frm.ShowDialog();
-        }
+       
 
         /// <summary>
         /// Nút đăng nhập nhanh

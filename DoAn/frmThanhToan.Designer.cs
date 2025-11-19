@@ -50,6 +50,18 @@
             this.groupBox3 = new System.Windows.Forms.GroupBox();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.dgvPhongThue = new System.Windows.Forms.DataGridView();
+            this.MaThue = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.MaKH = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dataGridViewTextBoxColumn2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Phong = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.TenLoai = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dataGridViewTextBoxColumn3 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.NgayDi = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.GiaPhong = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.TienDatCoc = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.SoNgay = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.TongTienPhong = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.panel1 = new System.Windows.Forms.Panel();
             this.lblTongTien = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
@@ -66,18 +78,6 @@
             this.panel2 = new System.Windows.Forms.Panel();
             this.panel3 = new System.Windows.Forms.Panel();
             this.panel5 = new System.Windows.Forms.Panel();
-            this.MaThue = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.MaKH = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dataGridViewTextBoxColumn2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Phong = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.TenLoai = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dataGridViewTextBoxColumn3 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.NgayDi = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.GiaPhong = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.TienDatCoc = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.SoNgay = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.TongTienPhong = new System.Windows.Forms.DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDichVu)).BeginInit();
             this.groupBox3.SuspendLayout();
             this.groupBox1.SuspendLayout();
@@ -295,6 +295,125 @@
             this.dgvPhongThue.TabIndex = 0;
             this.dgvPhongThue.SelectionChanged += new System.EventHandler(this.dgvPhongThue_SelectionChanged);
             // 
+            // MaThue
+            // 
+            this.MaThue.HeaderText = "Mã Thuế";
+            this.MaThue.MinimumWidth = 6;
+            this.MaThue.Name = "MaThue";
+            this.MaThue.ReadOnly = true;
+            this.MaThue.Visible = false;
+            this.MaThue.Width = 125;
+            // 
+            // MaKH
+            // 
+            this.MaKH.DataPropertyName = "MaKH";
+            this.MaKH.HeaderText = "Mã KH";
+            this.MaKH.MinimumWidth = 6;
+            this.MaKH.Name = "MaKH";
+            this.MaKH.ReadOnly = true;
+            this.MaKH.Visible = false;
+            this.MaKH.Width = 125;
+            // 
+            // dataGridViewTextBoxColumn2
+            // 
+            this.dataGridViewTextBoxColumn2.DataPropertyName = "TenKhachHang";
+            this.dataGridViewTextBoxColumn2.HeaderText = "Họ tên khách hàng";
+            this.dataGridViewTextBoxColumn2.MinimumWidth = 6;
+            this.dataGridViewTextBoxColumn2.Name = "dataGridViewTextBoxColumn2";
+            this.dataGridViewTextBoxColumn2.ReadOnly = true;
+            this.dataGridViewTextBoxColumn2.Width = 125;
+            // 
+            // Phong
+            // 
+            this.Phong.DataPropertyName = "MaPhong";
+            this.Phong.HeaderText = "Mã phòng";
+            this.Phong.MinimumWidth = 6;
+            this.Phong.Name = "Phong";
+            this.Phong.ReadOnly = true;
+            this.Phong.Visible = false;
+            this.Phong.Width = 125;
+            // 
+            // dataGridViewTextBoxColumn1
+            // 
+            this.dataGridViewTextBoxColumn1.DataPropertyName = "TenPhong";
+            this.dataGridViewTextBoxColumn1.HeaderText = "Tên phòng";
+            this.dataGridViewTextBoxColumn1.MinimumWidth = 6;
+            this.dataGridViewTextBoxColumn1.Name = "dataGridViewTextBoxColumn1";
+            this.dataGridViewTextBoxColumn1.ReadOnly = true;
+            this.dataGridViewTextBoxColumn1.Width = 125;
+            // 
+            // TenLoai
+            // 
+            this.TenLoai.DataPropertyName = "LoaiPhong";
+            this.TenLoai.HeaderText = "Loại Phòng";
+            this.TenLoai.MinimumWidth = 6;
+            this.TenLoai.Name = "TenLoai";
+            this.TenLoai.ReadOnly = true;
+            this.TenLoai.Width = 125;
+            // 
+            // dataGridViewTextBoxColumn3
+            // 
+            this.dataGridViewTextBoxColumn3.DataPropertyName = "NgayVao";
+            this.dataGridViewTextBoxColumn3.HeaderText = "Ngày Vào";
+            this.dataGridViewTextBoxColumn3.MinimumWidth = 6;
+            this.dataGridViewTextBoxColumn3.Name = "dataGridViewTextBoxColumn3";
+            this.dataGridViewTextBoxColumn3.ReadOnly = true;
+            this.dataGridViewTextBoxColumn3.Width = 125;
+            // 
+            // NgayDi
+            // 
+            this.NgayDi.DataPropertyName = "NgayRa";
+            this.NgayDi.HeaderText = "Ngày Ra";
+            this.NgayDi.MinimumWidth = 6;
+            this.NgayDi.Name = "NgayDi";
+            this.NgayDi.ReadOnly = true;
+            this.NgayDi.Width = 125;
+            // 
+            // GiaPhong
+            // 
+            this.GiaPhong.DataPropertyName = "GiaPhong";
+            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
+            dataGridViewCellStyle3.Format = "#,##0";
+            this.GiaPhong.DefaultCellStyle = dataGridViewCellStyle3;
+            this.GiaPhong.HeaderText = "Giá phòng";
+            this.GiaPhong.MinimumWidth = 6;
+            this.GiaPhong.Name = "GiaPhong";
+            this.GiaPhong.ReadOnly = true;
+            this.GiaPhong.Width = 125;
+            // 
+            // TienDatCoc
+            // 
+            this.TienDatCoc.DataPropertyName = "DatCoc";
+            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
+            dataGridViewCellStyle4.Format = "#,##0";
+            this.TienDatCoc.DefaultCellStyle = dataGridViewCellStyle4;
+            this.TienDatCoc.HeaderText = "Đặt Cọc";
+            this.TienDatCoc.MinimumWidth = 6;
+            this.TienDatCoc.Name = "TienDatCoc";
+            this.TienDatCoc.ReadOnly = true;
+            this.TienDatCoc.Width = 125;
+            // 
+            // SoNgay
+            // 
+            this.SoNgay.DataPropertyName = "SoNgay";
+            this.SoNgay.HeaderText = "Số ngày";
+            this.SoNgay.MinimumWidth = 6;
+            this.SoNgay.Name = "SoNgay";
+            this.SoNgay.ReadOnly = true;
+            this.SoNgay.Width = 125;
+            // 
+            // TongTienPhong
+            // 
+            this.TongTienPhong.DataPropertyName = "TongTienPhong";
+            dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
+            dataGridViewCellStyle5.Format = "#,##0";
+            this.TongTienPhong.DefaultCellStyle = dataGridViewCellStyle5;
+            this.TongTienPhong.HeaderText = "Tổng tiền phòng";
+            this.TongTienPhong.MinimumWidth = 6;
+            this.TongTienPhong.Name = "TongTienPhong";
+            this.TongTienPhong.ReadOnly = true;
+            this.TongTienPhong.Width = 125;
+            // 
             // panel1
             // 
             this.panel1.Controls.Add(this.lblTongTien);
@@ -318,6 +437,7 @@
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(1924, 211);
             this.panel1.TabIndex = 7;
+            this.panel1.Paint += new System.Windows.Forms.PaintEventHandler(this.panel1_Paint);
             // 
             // lblTongTien
             // 
@@ -461,125 +581,6 @@
             this.panel5.Name = "panel5";
             this.panel5.Size = new System.Drawing.Size(761, 621);
             this.panel5.TabIndex = 10;
-            // 
-            // MaThue
-            // 
-            this.MaThue.HeaderText = "Mã Thuế";
-            this.MaThue.MinimumWidth = 6;
-            this.MaThue.Name = "MaThue";
-            this.MaThue.ReadOnly = true;
-            this.MaThue.Visible = false;
-            this.MaThue.Width = 125;
-            // 
-            // MaKH
-            // 
-            this.MaKH.DataPropertyName = "MaKH";
-            this.MaKH.HeaderText = "Mã KH";
-            this.MaKH.MinimumWidth = 6;
-            this.MaKH.Name = "MaKH";
-            this.MaKH.ReadOnly = true;
-            this.MaKH.Visible = false;
-            this.MaKH.Width = 125;
-            // 
-            // dataGridViewTextBoxColumn2
-            // 
-            this.dataGridViewTextBoxColumn2.DataPropertyName = "TenKhachHang";
-            this.dataGridViewTextBoxColumn2.HeaderText = "Họ tên khách hàng";
-            this.dataGridViewTextBoxColumn2.MinimumWidth = 6;
-            this.dataGridViewTextBoxColumn2.Name = "dataGridViewTextBoxColumn2";
-            this.dataGridViewTextBoxColumn2.ReadOnly = true;
-            this.dataGridViewTextBoxColumn2.Width = 125;
-            // 
-            // Phong
-            // 
-            this.Phong.DataPropertyName = "MaPhong";
-            this.Phong.HeaderText = "Mã phòng";
-            this.Phong.MinimumWidth = 6;
-            this.Phong.Name = "Phong";
-            this.Phong.ReadOnly = true;
-            this.Phong.Visible = false;
-            this.Phong.Width = 125;
-            // 
-            // dataGridViewTextBoxColumn1
-            // 
-            this.dataGridViewTextBoxColumn1.DataPropertyName = "TenPhong";
-            this.dataGridViewTextBoxColumn1.HeaderText = "Tên phòng";
-            this.dataGridViewTextBoxColumn1.MinimumWidth = 6;
-            this.dataGridViewTextBoxColumn1.Name = "dataGridViewTextBoxColumn1";
-            this.dataGridViewTextBoxColumn1.ReadOnly = true;
-            this.dataGridViewTextBoxColumn1.Width = 125;
-            // 
-            // TenLoai
-            // 
-            this.TenLoai.DataPropertyName = "LoaiPhong";
-            this.TenLoai.HeaderText = "Loại Phòng";
-            this.TenLoai.MinimumWidth = 6;
-            this.TenLoai.Name = "TenLoai";
-            this.TenLoai.ReadOnly = true;
-            this.TenLoai.Width = 125;
-            // 
-            // dataGridViewTextBoxColumn3
-            // 
-            this.dataGridViewTextBoxColumn3.DataPropertyName = "NgayVao";
-            this.dataGridViewTextBoxColumn3.HeaderText = "Ngày Vào";
-            this.dataGridViewTextBoxColumn3.MinimumWidth = 6;
-            this.dataGridViewTextBoxColumn3.Name = "dataGridViewTextBoxColumn3";
-            this.dataGridViewTextBoxColumn3.ReadOnly = true;
-            this.dataGridViewTextBoxColumn3.Width = 125;
-            // 
-            // NgayDi
-            // 
-            this.NgayDi.DataPropertyName = "NgayRa";
-            this.NgayDi.HeaderText = "Ngày Ra";
-            this.NgayDi.MinimumWidth = 6;
-            this.NgayDi.Name = "NgayDi";
-            this.NgayDi.ReadOnly = true;
-            this.NgayDi.Width = 125;
-            // 
-            // GiaPhong
-            // 
-            this.GiaPhong.DataPropertyName = "GiaPhong";
-            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
-            dataGridViewCellStyle3.Format = "#,##0";
-            this.GiaPhong.DefaultCellStyle = dataGridViewCellStyle3;
-            this.GiaPhong.HeaderText = "Giá phòng";
-            this.GiaPhong.MinimumWidth = 6;
-            this.GiaPhong.Name = "GiaPhong";
-            this.GiaPhong.ReadOnly = true;
-            this.GiaPhong.Width = 125;
-            // 
-            // TienDatCoc
-            // 
-            this.TienDatCoc.DataPropertyName = "DatCoc";
-            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
-            dataGridViewCellStyle4.Format = "#,##0";
-            this.TienDatCoc.DefaultCellStyle = dataGridViewCellStyle4;
-            this.TienDatCoc.HeaderText = "Đặt Cọc";
-            this.TienDatCoc.MinimumWidth = 6;
-            this.TienDatCoc.Name = "TienDatCoc";
-            this.TienDatCoc.ReadOnly = true;
-            this.TienDatCoc.Width = 125;
-            // 
-            // SoNgay
-            // 
-            this.SoNgay.DataPropertyName = "SoNgay";
-            this.SoNgay.HeaderText = "Số ngày";
-            this.SoNgay.MinimumWidth = 6;
-            this.SoNgay.Name = "SoNgay";
-            this.SoNgay.ReadOnly = true;
-            this.SoNgay.Width = 125;
-            // 
-            // TongTienPhong
-            // 
-            this.TongTienPhong.DataPropertyName = "TongTienPhong";
-            dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
-            dataGridViewCellStyle5.Format = "#,##0";
-            this.TongTienPhong.DefaultCellStyle = dataGridViewCellStyle5;
-            this.TongTienPhong.HeaderText = "Tổng tiền phòng";
-            this.TongTienPhong.MinimumWidth = 6;
-            this.TongTienPhong.Name = "TongTienPhong";
-            this.TongTienPhong.ReadOnly = true;
-            this.TongTienPhong.Width = 125;
             // 
             // frmThanhToan
             // 

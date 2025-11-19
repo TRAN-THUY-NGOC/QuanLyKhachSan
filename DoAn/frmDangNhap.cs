@@ -41,7 +41,7 @@ namespace DoAn
                     return;
                 }
 
-                // LINQ to SQL: kiểm tra tài khoản
+                
                 var userData = (from a in db.Accounts
                                 join nv in db.NhanViens on a.MaNhanVien equals nv.MaNhanVien
                                 where a.TaiKhoan == taiKhoan && a.MatKhau == matKhau

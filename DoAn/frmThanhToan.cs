@@ -257,32 +257,29 @@ namespace DoAn
                                      sd.DonGia,
                                      ThanhTien = sd.SoLuong * sd.DonGia
                                  }).ToList();
-
-            // 3. Chuẩn bị dữ liệu và in bằng ReportViewer
             try
             {
-                /*MessageBox.Show($"Đang tiến hành tạo báo cáo/in hóa đơn cho Mã Thanh Toán: {hoaDon.MaThue}.\n" +
-                                "Để in hóa đơn thực tế, bạn cần triển khai logic nạp dữ liệu (hoaDon, chiTietDichVu) vào ReportViewer.",
-                                "Thông báo In", MessageBoxButtons.OK, MessageBoxIcon.Information);*/
-
-                ReportDataSource rdsHoaDon = new ReportDataSource("DsHoaDonChung", new List<ThanhToan> { hoaDon }); // Bọc vào List nếu cần
+                var assembly = typeof(frmReportHoaDon).Assembly;
+                var resourceName = assembly.GetManifestResourceNames()
+                                           .FirstOrDefault(n => n.EndsWith("ReportHoaDon.rdlc"));
+                ReportDataSource rdsHoaDon = new ReportDataSource("DsHoaDonChung", new List<ThanhToan> { hoaDon });
                 ReportDataSource rdsDichVu = new ReportDataSource("DsChiTietDichVu", chiTietDichVu);
-                
-                using (frmReportHoaDon f = new frmReportHoaDon()) 
+                var f = new frmReportHoaDon();
+                using (var stream = assembly.GetManifestResourceStream(resourceName))
                 {
-                   f.reportViewer1.LocalReport.DataSources.Clear();
-                   f.reportViewer1.LocalReport.DataSources.Add(rdsHoaDon);
-                   f.reportViewer1.LocalReport.DataSources.Add(rdsDichVu);
-                   f.reportViewer1.LocalReport.ReportPath = "D:\\QuanLyKhachSan\\DoAn\\ReportHoaDon.rdlc";
-                   f.reportViewer1.RefreshReport();
-                   f.ShowDialog();
+                    f.reportViewer1.LocalReport.LoadReportDefinition(stream);
                 }
-                
+                f.reportViewer1.LocalReport.DataSources.Clear();
+                f.reportViewer1.LocalReport.DataSources.Add(rdsHoaDon);
+                f.reportViewer1.LocalReport.DataSources.Add(rdsDichVu);
+                f.reportViewer1.RefreshReport();
+                f.ShowDialog();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi trong quá trình chuẩn bị in hóa đơn: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Lỗi: " + ex.Message);
             }
+
         }
 
         private double TaoBanGhiThanhToan(string maPhong, string nguoiLap)
@@ -313,8 +310,6 @@ namespace DoAn
                 // 2. Tính toán các giá trị tiền tệ
                 // ----------------------------------------------------------------------
 
-                // 2.1. Tính tiền phòng
-                // Số ngày: Tính từ Ngày Vào đến ngày Thanh toán (DateTime.Today)
                 double soNgay = (double)SqlMethods.DateDiffDay(tp.NgayVao, DateTime.Today);
                 if (soNgay <= 0) soNgay = 1; // Đảm bảo tính tối thiểu 1 ngày thuê
 
@@ -561,26 +556,21 @@ namespace DoAn
 
                 if (dataThue == null)
                 {
-                    return 0; // Trả về 0 nếu không tìm thấy lần thuê đang hoạt động
+                    return 0; 
                 }
 
                 var tp = dataThue.Thue;
                 int maThue = tp.MaThue;
 
-                // --- 1. Tính tiền phòng ---
-                // Số ngày thuê: Tính từ Ngày Vào đến Ngày Hiện Tại (NgayRa giả định)
                 double soNgay = (double)SqlMethods.DateDiffDay(tp.NgayVao, DateTime.Today);
-                if (soNgay <= 0) soNgay = 1; // Tính tối thiểu 1 ngày
+                if (soNgay <= 0) soNgay = 1;
 
                 double tongTienPhong = soNgay * dataThue.DonGiaPhong;
-
-                // --- 2. Tính tổng tiền dịch vụ ---
                 double tongTienDichVu = db.SuDungDichVus
                                              .Where(sd => sd.MaThue == maThue)
                                              // Sử dụng Sum với cast nullable để xử lý trường hợp không có bản ghi nào
                                              .Sum(sd => (double?)(sd.SoLuong * sd.DonGia)) ?? 0;
 
-                // --- 3. Tính Tổng tiền phải trả ---
                 double tongThu = tongTienPhong + tongTienDichVu;
                 double thanhTienPhaiTra = tongThu - tp.DatCoc;
 
@@ -592,40 +582,25 @@ namespace DoAn
         {
             using (var db = new DataDataContext())
             {
-                // 1. Tìm MaThue hiện tại (đang "active") của phòng đó
                 var thuePhongHienTai = db.ThuePhongs
                                              .FirstOrDefault(t => t.MaPhong == maPhong && t.TrangThai == "Đang thuê");
 
                 if (thuePhongHienTai != null)
                 {
                     int maThue = thuePhongHienTai.MaThue;
-
-                    // 2. Truy vấn chi tiết dịch vụ dựa trên MaThue
                     var danhSachDichVu = (from sd in db.SuDungDichVus // Bảng Sử Dụng Dịch Vụ
                                           join dv in db.DichVus on sd.MaDichVu equals dv.MaDichVu // Bảng Dịch Vụ
                                           where sd.MaThue == maThue
                                           select new
                                           {
-                                              // 1. Ngày
+                                     
                                               Ngay = sd.Ngay,
-
-                                              // 2. Tên Dịch Vụ
                                               TenDichVu = dv.TenDichVu,
-
-                                              // 3. Loại Dịch Vụ
                                               LoaiDichVu = dv.LoaiDichVu,
-
-                                              // 4. Giá dịch vụ (sử dụng DonGia từ bảng SuDungDichVu vì giá có thể thay đổi theo thời điểm sử dụng)
                                               GiaDichVu = sd.DonGia,
-
-                                              // 5. Số Lượng
                                               SoLuong = sd.SoLuong,
-
-                                              // 6. Tiền dịch vụ (Tính thành tiền)
                                               TienDichVu = sd.SoLuong * sd.DonGia
                                           }).ToList();
-
-                    // Gán kết quả cho DataGridView dịch vụ
                     dgvDanhSachDichVu.DataSource = danhSachDichVu;
 
                 }
@@ -634,6 +609,11 @@ namespace DoAn
                     dgvDanhSachDichVu.DataSource = null;
                 }
             }
+        }
+
+        private void panel1_Paint(object sender, PaintEventArgs e)
+        {
+
         }
     }
 

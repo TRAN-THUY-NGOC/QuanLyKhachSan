@@ -70,8 +70,6 @@ namespace DoAn
                 string kieu = cboKieu.SelectedItem.ToString();
                 var data = db.v_HoaDonChiTiets.AsQueryable();
 
-                // ------------------ PHẦN LỌC DỮ LIỆU ------------------
-                // ... (Giữ nguyên logic lọc) ...
                 if (kieu == "Ngày")
                 {
                     DateTime from = dtpFrom.Value.Date;
@@ -100,10 +98,6 @@ namespace DoAn
                     data = data.Where(x => x.NgayLap.Year == nam);
                 }
 
-                // ------------------ PHẦN NHÓM VÀ TẠO DỮ LIỆU REPORT ------------------
-                // Giải pháp triệt để:
-                // 1. Ép kiểu từng cột thành double? (nullable double) trước khi Sum.
-                // 2. Sử dụng ?? 0.0 để xử lý null (nếu không có bản ghi nào trong nhóm).
                 _dataForReport = data
                     .GroupBy(g => g.NgayLap)
                     .Select(g => new DoanhThuReportData
@@ -120,8 +114,6 @@ namespace DoAn
 
                 // 3. Hiển thị lên DataGridView
                 dgvDoanhThu.DataSource = _dataForReport;
-
-                // ------------------ PHẦN FORMAT CỘT ------------------
                 if (dgvDoanhThu.Columns.Count > 0)
                 {
                     if (dgvDoanhThu.Columns.Contains("Ngay"))
@@ -172,8 +164,6 @@ namespace DoAn
                 tieuDe += $"NĂM {numNam.Value}";
             }
 
-            // Mở Form Report và truyền dữ liệu
-            // Thay thế dòng code cũ bằng code này:
             frmReportDoanhThu report = new frmReportDoanhThu(_dataForReport, tieuDe);
             report.ShowDialog();
         }

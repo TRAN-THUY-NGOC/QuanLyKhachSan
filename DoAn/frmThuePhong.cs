@@ -139,7 +139,7 @@ namespace DoAn
                         phong.TinhTrang = "Đã đặt";
                     }
                 }
-                db.SubmitChanges(); // SubmitChanges chỉ ảnh hưởng đến DataContext cục bộ này
+                db.SubmitChanges(); 
             }
         }
 
@@ -173,7 +173,7 @@ namespace DoAn
                                       DonGia = lp.DonGia,
                                       GhiChu = lp.GhiChu
                                   })
-                                  // CHỈ LỌC RA NHỮNG PHÒNG KHÔNG BẬN TRONG KHOẢNG NGÀY NÀY
+                                  
                                   .Where(p => !dsPhongBanMa.Contains(p.MaPhong))
                                   .ToList();
 
@@ -445,7 +445,6 @@ namespace DoAn
         // --- PHƯƠNG THỨC ĐƯỢC SỬA LỖI QUAN TRỌNG NHẤT ---
         private void btnThue_Click(object sender, EventArgs e)
         {
-            // Bắt đầu khối 'using' để tạo một DataContext mới.
             using (DataDataContext db = new DataDataContext())
             {
                 try
@@ -472,13 +471,11 @@ namespace DoAn
                     if (!maPhongList.Any())
                         throw new Exception("Vui lòng chọn ít nhất một phòng.");
 
-                    // 2. TÌM HOẶC TẠO KHÁCH HÀNG
+                    // 2. TÌM HOẶC TẠO KHÁCH HÀNG (KHÔNG SubmitChanges Lần 1)
                     KhachHang khachHienTai = db.KhachHangs.FirstOrDefault(k => k.CMND == txtSoCMND.Text);
-                    bool isNewKhach = false;
 
                     if (khachHienTai == null)
                     {
-                        isNewKhach = true;
                         khachHienTai = new KhachHang
                         {
                             TenKhachHang = txtHoTen.Text,
@@ -496,34 +493,18 @@ namespace DoAn
                         khachHienTai.SoDienThoai = txtSoDienThoai.Text;
                     }
 
-                    // GỌI SubmitChanges LẦN 1: Đảm bảo khách hàng được lưu và MaKhachHang được lấy
-                    // Sử dụng db.GetChangeSet() để kiểm tra có thay đổi nào cần lưu không
-                    if (isNewKhach || db.GetChangeSet().Updates.Any(u => u is KhachHang))
-                    {
-                        db.SubmitChanges();
-                    }
-
-                    // Kiểm tra MaKhachHang đã có chưa
-                    if (khachHienTai.MaKhachHang <= 0)
-                    {
-                        throw new Exception("Không thể lấy Mã Khách hàng sau khi lưu!");
-                    }
-                    int maKhachHang = khachHienTai.MaKhachHang;
-                    Phong phongCanThue = null;
-
                     // 3. LẶP QUA TỪNG PHÒNG ĐỂ XỬ LÝ THUÊ/NHẬN PHÒNG
                     foreach (string maPhong in maPhongList)
                     {
-                        phongCanThue = db.Phongs.FirstOrDefault(p => p.MaPhong == maPhong);
+                        Phong phongCanThue = db.Phongs.FirstOrDefault(p => p.MaPhong == maPhong);
                         if (phongCanThue == null)
                         {
                             throw new Exception($"Mã phòng {maPhong} không tồn tại.");
                         }
 
-                        // TÌM LỊCH ĐẶT CỦA KHÁCH HÀNG NÀY (Để chuyển từ Đặt sang Thuê)
                         var datPhong = db.DatPhongs.FirstOrDefault(d =>
                             d.MaPhong == maPhong &&
-                            d.MaKhachHang == khachHienTai.MaKhachHang &&
+                            (khachHienTai.MaKhachHang > 0 ? d.MaKhachHang == khachHienTai.MaKhachHang : false) && 
                             d.NgayVao.Date == ngayVao.Date
                         );
 
@@ -531,13 +512,12 @@ namespace DoAn
                         if (datPhong != null)
                         {
                             db.DatPhongs.DeleteOnSubmit(datPhong);
-                            // Lệnh db.Refresh(RefreshMode.KeepChanges, db.DatPhongs) đã được loại bỏ.
                         }
 
                         // 4. TẠO PHIẾU THUÊ MỚI
                         ThuePhong tp = new ThuePhong
                         {
-                            MaKhachHang = khachHienTai.MaKhachHang,
+                            KhachHang = khachHienTai,
                             MaPhong = maPhong,
                             NgayVao = ngayVao,
                             NgayRa = ngayRa,
@@ -548,7 +528,6 @@ namespace DoAn
 
                         // 5. CẬP NHẬT TÌNH TRẠNG PHÒNG
                         phongCanThue.TinhTrang = "Đang thuê";
-                        // Lệnh db.Refresh(RefreshMode.KeepChanges, db.Phongs) đã được loại bỏ.
                     }
 
                     // 6. THỰC THI TẤT CẢ THAY ĐỔI (ThuePhong Insert, Phong Update, DatPhong Delete)
@@ -557,11 +536,11 @@ namespace DoAn
                     MessageBox.Show($"Thuê thành công {maPhongList.Count} phòng!", "Thông báo");
 
                     // 7. TẢI LẠI DỮ LIỆU VÀ XÓA FORM
-                    // Giữ lại các hàm làm mới dữ liệu của bạn
                     KiemTraVaCapNhatTinhTrangPhong();
                     LoadThuePhong(DateTime.Today);
                     KiemTraVaLoadPhongTrong();
                     btnClear_Click(null, null);
+
                 }
                 catch (ChangeConflictException cce)
                 {
@@ -570,13 +549,12 @@ namespace DoAn
                     // Lặp qua từng xung đột
                     foreach (ObjectChangeConflict conflict in db.ChangeConflicts)
                     {
-                        // Chọn giữ lại các thay đổi của người dùng hiện tại
-                        conflict.Resolve(RefreshMode.KeepCurrentValues);
+                       
+                        conflict.Resolve(RefreshMode.OverwriteCurrentValues);
                     }
-
-                    // Cố gắng SubmitChanges() lần nữa
                     try
                     {
+                    
                         db.SubmitChanges();
                         MessageBox.Show("Đã giải quyết xung đột và thuê phòng thành công!", "Thành công");
 
@@ -588,7 +566,7 @@ namespace DoAn
                     }
                     catch (Exception exAfterResolve)
                     {
-                        // Nếu vẫn thất bại lần nữa, có thể là lỗi khóa chính hoặc ràng buộc khác.
+                        // Nếu vẫn thất bại lần nữa, ta thông báo lỗi.
                         MessageBox.Show("Lỗi nghiêm trọng sau khi giải quyết xung đột: " + exAfterResolve.Message, "Lỗi Database");
                     }
                 }

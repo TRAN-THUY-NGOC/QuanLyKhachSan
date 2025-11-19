@@ -188,13 +188,7 @@
             this.doanhThuToolStripMenuItem.Text = "Doanh Thu";
             this.doanhThuToolStripMenuItem.Click += new System.EventHandler(this.doanhThuToolStripMenuItem_Click);
             // 
-            // TroGiupToolStripMenuItem
-            // 
-            this.TroGiupToolStripMenuItem.Image = ((System.Drawing.Image)(resources.GetObject("TroGiupToolStripMenuItem.Image")));
-            this.TroGiupToolStripMenuItem.Name = "TroGiupToolStripMenuItem";
-            this.TroGiupToolStripMenuItem.Size = new System.Drawing.Size(120, 32);
-            this.TroGiupToolStripMenuItem.Text = "Trợ Giúp";
-            this.TroGiupToolStripMenuItem.Click += new System.EventHandler(this.TroGiupToolStripMenuItem_Click);
+           
             // 
             // groupBox1
             // 
